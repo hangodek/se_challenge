@@ -1,0 +1,162 @@
+<div class="min-h-screen bg-white">
+  <div class="navbar bg-base-100 shadow-md">
+    <div class="flex-1">
+      <%= link_to "SE Challenge", homepages_path, class: "btn btn-ghost text-xl" %>
+    </div>
+    <div class="flex-none">
+      <span class="text-gray-600 mr-4"><%= @exercise.title %></span>
+    </div>
+  </div>
+  
+  <div class="container mx-auto p-8 max-w-4xl">
+    <div class="card bg-base-100 shadow-xl">
+      <div class="card-body">
+        <%= form_with url: submit_exercise_path(@exercise), method: :post, id: "exercise-form" do |form| %>
+          <div id="questions-container">
+            <% @exercise.questions.each_with_index do |question, index| %>
+              <div class="question-slide <%= 'hidden' unless index == 0 %>" data-question-index="<%= index %>">
+                <div class="mb-6">
+                  <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold">Question <%= index + 1 %> of <%= @exercise.questions.length %></h3>
+                    <div class="text-sm text-gray-500">
+                      Progress: <%= index + 1 %>/<%= @exercise.questions.length %>
+                    </div>
+                  </div>
+                  
+                  <div class="bg-gray-50 p-6 rounded-lg mb-6">
+                    <p class="text-lg font-medium text-gray-800"><%= question["question"] %></p>
+                  </div>
+                  
+                  <div class="space-y-3">
+                    <% question["options"].each do |key, value| %>
+                      <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 hover:border-primary transition-all">
+                        <%= form.radio_button "answers[#{index}]", key, class: "radio radio-primary mr-4" %>
+                        <span class="flex-1">
+                          <span class="font-semibold text-primary"><%= key.upcase %>)</span>
+                          <span class="ml-2"><%= value %></span>
+                        </span>
+                      </label>
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+          
+          <div class="flex justify-between items-center mt-8 pt-6 border-t">
+            <button type="button" id="prev-btn" class="btn" onclick="previousQuestion()" style="display: none;">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+              Previous
+            </button>
+            
+            <div class="flex gap-2">
+              <% @exercise.questions.length.times do |i| %>
+                <div class="w-3 h-3 rounded-full <%= i == 0 ? 'bg-primary' : 'bg-gray-300' %> progress-dot" data-dot-index="<%= i %>"></div>
+              <% end %>
+            </div>
+            
+            <button type="button" id="next-btn" class="btn btn-primary" onclick="nextQuestion()">
+              Next
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            
+            <button type="submit" id="submit-btn" class="btn btn-success" style="display: none;">
+              Submit Exercise
+            </button>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Reset state on page load (including Turbo navigation)
+  document.addEventListener('turbo:load', function() {
+    initializeExercise();
+  });
+  
+  // Also initialize on DOMContentLoaded for non-Turbo scenarios
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeExercise);
+  } else {
+    initializeExercise();
+  }
+  
+  let currentQuestion = 0;
+  const totalQuestions = <%= @exercise.questions.length %>;
+  
+  function initializeExercise() {
+    // Reset to first question
+    currentQuestion = 0;
+    
+    // Clear any selected answers (optional, if you want fresh start)
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+      radio.checked = false;
+    });
+    
+    // Update the UI
+    updateUI();
+  }
+  
+  function updateUI() {
+    // Hide all questions
+    document.querySelectorAll('.question-slide').forEach(slide => {
+      slide.classList.add('hidden');
+    });
+    
+    // Show current question
+    const currentSlide = document.querySelector(`[data-question-index="${currentQuestion}"]`);
+    if (currentSlide) {
+      currentSlide.classList.remove('hidden');
+    }
+    
+    // Update progress dots
+    document.querySelectorAll('.progress-dot').forEach((dot, index) => {
+      if (index <= currentQuestion) {
+        dot.classList.remove('bg-gray-300');
+        dot.classList.add('bg-primary');
+      } else {
+        dot.classList.remove('bg-primary');
+        dot.classList.add('bg-gray-300');
+      }
+    });
+    
+    // Update buttons visibility
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    
+    if (prevBtn && nextBtn && submitBtn) {
+      prevBtn.style.display = currentQuestion === 0 ? 'none' : 'inline-flex';
+      
+      if (currentQuestion === totalQuestions - 1) {
+        nextBtn.style.display = 'none';
+        submitBtn.style.display = 'inline-flex';
+      } else {
+        nextBtn.style.display = 'inline-flex';
+        submitBtn.style.display = 'none';
+      }
+    }
+  }
+  
+  function nextQuestion() {
+    if (currentQuestion < totalQuestions - 1) {
+      currentQuestion++;
+      updateUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+  
+  function previousQuestion() {
+    if (currentQuestion > 0) {
+      currentQuestion--;
+      updateUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+</script>

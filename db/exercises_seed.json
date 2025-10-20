@@ -1,0 +1,221 @@
+[
+  {
+    "title": "Ruby Basics",
+    "description": "Test your knowledge of Ruby programming fundamentals",
+    "questions": [
+      {
+        "question": "What is the correct way to define a method in Ruby?",
+        "options": {
+          "a": "function myMethod()",
+          "b": "def my_method",
+          "c": "method myMethod"
+        },
+        "correct_answer": "b"
+      },
+      {
+        "question": "Which symbol is used for string interpolation in Ruby?",
+        "options": {
+          "a": "${}",
+          "b": "#{}",
+          "c": "@{}"
+        },
+        "correct_answer": "b"
+      },
+      {
+        "question": "What does the 'puts' method do in Ruby?",
+        "options": {
+          "a": "Returns a value",
+          "b": "Prints output with a newline",
+          "c": "Defines a variable"
+        },
+        "correct_answer": "b"
+      },
+      {
+        "question": "Which of these is NOT a valid Ruby variable type?",
+        "options": {
+          "a": "@instance_variable",
+          "b": "@@class_variable",
+          "c": "&method_variable"
+        },
+        "correct_answer": "c"
+      }
+    ]
+  },
+  {
+    "title": "JavaScript Fundamentals",
+    "description": "Challenge yourself with JavaScript core concepts",
+    "questions": [
+      {
+        "question": "What keyword is used to declare a constant in JavaScript?",
+        "options": {
+          "a": "var",
+          "b": "let",
+          "c": "const"
+        },
+        "correct_answer": "c"
+      },
+      {
+        "question": "Which method adds an element to the end of an array?",
+        "options": {
+          "a": "push()",
+          "b": "pop()",
+          "c": "shift()"
+        },
+        "correct_answer": "a"
+      },
+      {
+        "question": "What does === check in JavaScript?",
+        "options": {
+          "a": "Only value equality",
+          "b": "Both value and type equality",
+          "c": "Reference equality only"
+        },
+        "correct_answer": "b"
+      },
+      {
+        "question": "Which is the correct way to write a JavaScript function?",
+        "options": {
+          "a": "function myFunction() {}",
+          "b": "def myFunction() {}",
+          "c": "func myFunction() {}"
+        },
+        "correct_answer": "a"
+      },
+      {
+        "question": "What is the result of typeof null in JavaScript?",
+        "options": {
+          "a": "null",
+          "b": "undefined",
+          "c": "object"
+        },
+        "correct_answer": "c"
+      }
+    ]
+  },
+  {
+    "title": "SQL Queries",
+    "description": "Test your database query knowledge",
+    "questions": [
+      {
+        "question": "Which SQL command is used to retrieve data from a database?",
+        "options": {
+          "a": "GET",
+          "b": "SELECT",
+          "c": "RETRIEVE"
+        },
+        "correct_answer": "b"
+      },
+      {
+        "question": "What does the WHERE clause do in SQL?",
+        "options": {
+          "a": "Sorts the results",
+          "b": "Filters records based on conditions",
+          "c": "Joins two tables"
+        },
+        "correct_answer": "b"
+      },
+      {
+        "question": "Which JOIN returns all records from both tables?",
+        "options": {
+          "a": "INNER JOIN",
+          "b": "LEFT JOIN",
+          "c": "FULL OUTER JOIN"
+        },
+        "correct_answer": "c"
+      }
+    ]
+  },
+  {
+    "title": "HTML & CSS",
+    "description": "Test your front-end development basics",
+    "questions": [
+      {
+        "question": "Which HTML tag is used for the largest heading?",
+        "options": {
+          "a": "h1",
+          "b": "h6",
+          "c": "heading"
+        },
+        "correct_answer": "a"
+      },
+      {
+        "question": "What does CSS stand for?",
+        "options": {
+          "a": "Computer Style Sheets",
+          "b": "Cascading Style Sheets",
+          "c": "Creative Style System"
+        },
+        "correct_answer": "b"
+      },
+      {
+        "question": "Which CSS property changes text color?",
+        "options": {
+          "a": "text-color",
+          "b": "color",
+          "c": "font-color"
+        },
+        "correct_answer": "b"
+      },
+      {
+        "question": "What is the correct HTML for creating a hyperlink?",
+        "options": {
+          "a": "<a url='example.com'>Link</a>",
+          "b": "<a href='example.com'>Link</a>",
+          "c": "<link>example.com</link>"
+        },
+        "correct_answer": "b"
+      }
+    ]
+  },
+  {
+    "title": "Git Version Control",
+    "description": "Master the basics of Git commands",
+    "questions": [
+      {
+        "question": "Which command creates a new Git repository?",
+        "options": {
+          "a": "git create",
+          "b": "git init",
+          "c": "git start"
+        },
+        "correct_answer": "b"
+      },
+      {
+        "question": "What does 'git clone' do?",
+        "options": {
+          "a": "Creates a new branch",
+          "b": "Copies a repository",
+          "c": "Deletes a repository"
+        },
+        "correct_answer": "b"
+      },
+      {
+        "question": "Which command shows the status of your working directory?",
+        "options": {
+          "a": "git status",
+          "b": "git check",
+          "c": "git info"
+        },
+        "correct_answer": "a"
+      },
+      {
+        "question": "What does 'git push' do?",
+        "options": {
+          "a": "Downloads changes from remote",
+          "b": "Uploads commits to remote repository",
+          "c": "Creates a new branch"
+        },
+        "correct_answer": "b"
+      },
+      {
+        "question": "Which command is used to merge branches?",
+        "options": {
+          "a": "git merge",
+          "b": "git join",
+          "c": "git combine"
+        },
+        "correct_answer": "a"
+      }
+    ]
+  }
+]

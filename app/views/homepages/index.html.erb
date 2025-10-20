@@ -1,0 +1,38 @@
+<div class="min-h-screen bg-white">
+  <div class="navbar bg-base-100 shadow-md">
+    <div class="flex-1">
+      <a class="btn btn-ghost text-xl">SE Challenge</a>
+    </div>
+    <div class="flex-none">
+      <ul class="menu menu-horizontal px-1">
+        <li>
+          <%= button_to "Logout", 
+              session_path, 
+              method: :delete, 
+              data: { turbo_confirm: "Are you sure you want to logout?" },
+              class: "btn btn-ghost" %>
+        </li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="container mx-auto p-8">
+    <h2 class="text-3xl font-bold text-gray-800 mb-2">Available Exercises</h2>
+    <p class="text-gray-600 mb-8">Choose an exercise to start practicing</p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @exercises.each do |exercise| %>
+        <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
+          <div class="card-body">
+            <h3 class="card-title text-xl"><%= exercise.title %></h3>
+            <p class="text-gray-600"><%= exercise.description %></p>
+            <div class="badge badge-outline"><%= exercise.questions.length %> Questions</div>
+            <div class="card-actions justify-end mt-4">
+              <%= link_to "Start Exercise", exercise_path(exercise), class: "btn btn-primary" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

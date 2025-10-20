@@ -1,0 +1,84 @@
+<div class="min-h-screen bg-white">
+  <div class="navbar bg-base-100 shadow-md">
+    <div class="flex-1">
+      <%= link_to "SE Challenge", homepages_path, class: "btn btn-ghost text-xl" %>
+    </div>
+  </div>
+  
+  <div class="container mx-auto p-8 max-w-2xl">
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-bold text-gray-800 mb-2">Exercise Complete!</h1>
+      <p class="text-xl text-gray-600"><%= @exercise.title %></p>
+    </div>
+    
+    <div class="card bg-base-100 shadow-xl">
+      <div class="card-body items-center text-center">
+        <div class="mb-6">
+          <% if @score >= 80 %>
+            <div class="text-6xl mb-4">🎉</div>
+            <h2 class="text-3xl font-bold text-success mb-2">Excellent!</h2>
+          <% elsif @score >= 60 %>
+            <div class="text-6xl mb-4">👍</div>
+            <h2 class="text-3xl font-bold text-primary mb-2">Good Job!</h2>
+          <% else %>
+            <div class="text-6xl mb-4">📚</div>
+            <h2 class="text-3xl font-bold text-warning mb-2">Keep Practicing!</h2>
+          <% end %>
+        </div>
+        
+        <div class="stats shadow mb-8">
+          <div class="stat place-items-center">
+            <div class="stat-title">Your Score</div>
+            <div class="stat-value text-primary"><%= @score %>%</div>
+            <div class="stat-desc"><%= @correct_count %> out of <%= @total_questions %> correct</div>
+          </div>
+        </div>
+        
+        <div class="divider">Question Review</div>
+        
+        <div class="w-full text-left space-y-4 mb-6">
+          <% @exercise.questions.each_with_index do |question, index| %>
+            <div class="p-4 rounded-lg <%= @user_answers[index.to_s] == question['correct_answer'] ? 'bg-success bg-opacity-10 border-2 border-success' : 'bg-error bg-opacity-10 border-2 border-error' %>">
+              <div class="flex items-start gap-3">
+                <div class="mt-1">
+                  <% if @user_answers[index.to_s] == question['correct_answer'] %>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                  <% else %>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-error" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  <% end %>
+                </div>
+                <div class="flex-1">
+                  <p class="font-semibold mb-2">Question <%= index + 1 %>: <%= question['question'] %></p>
+                  <p class="text-sm">
+                    <span class="font-medium">Your answer:</span> 
+                    <span class="<%= @user_answers[index.to_s] == question['correct_answer'] ? 'text-success' : 'text-error' %>">
+                      <%= @user_answers[index.to_s] ? @user_answers[index.to_s].upcase : 'Not answered' %>
+                      <%= @user_answers[index.to_s] ? "- #{question['options'][@user_answers[index.to_s]]}" : '' %>
+                    </span>
+                  </p>
+                  <% if @user_answers[index.to_s] != question['correct_answer'] %>
+                    <p class="text-sm mt-1">
+                      <span class="font-medium">Correct answer:</span> 
+                      <span class="text-success">
+                        <%= question['correct_answer'].upcase %> - <%= question['options'][question['correct_answer']] %>
+                      </span>
+                    </p>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+        
+        <div class="card-actions flex-col sm:flex-row gap-4 w-full sm:w-auto">
+          <%= link_to "Try Again", exercise_path(@exercise), class: "btn btn-primary btn-wide" %>
+          <%= link_to "Back to Homepage", homepages_path, class: "btn btn-outline btn-wide" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
