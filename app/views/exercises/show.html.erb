@@ -75,33 +75,26 @@
 </div>
 
 <script>
-  // Reset state on page load (including Turbo navigation)
-  document.addEventListener('turbo:load', function() {
-    initializeExercise();
-  });
+  // Global variables - declare first
+  var currentQuestion = 0;
+  var totalQuestions = <%= @exercise.questions.length %>;
   
-  // Also initialize on DOMContentLoaded for non-Turbo scenarios
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeExercise);
-  } else {
-    initializeExercise();
-  }
+  // Global functions
+  window.nextQuestion = function() {
+    if (currentQuestion < totalQuestions - 1) {
+      currentQuestion++;
+      updateUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
   
-  let currentQuestion = 0;
-  const totalQuestions = <%= @exercise.questions.length %>;
-  
-  function initializeExercise() {
-    // Reset to first question
-    currentQuestion = 0;
-    
-    // Clear any selected answers (optional, if you want fresh start)
-    document.querySelectorAll('input[type="radio"]').forEach(radio => {
-      radio.checked = false;
-    });
-    
-    // Update the UI
-    updateUI();
-  }
+  window.previousQuestion = function() {
+    if (currentQuestion > 0) {
+      currentQuestion--;
+      updateUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
   
   function updateUI() {
     // Hide all questions
@@ -144,19 +137,39 @@
     }
   }
   
-  function nextQuestion() {
-    if (currentQuestion < totalQuestions - 1) {
-      currentQuestion++;
-      updateUI();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  function initializeExercise() {
+    // Reset to first question
+    currentQuestion = 0;
+    
+    // Clear any selected answers (optional, if you want fresh start)
+    const radios = document.querySelectorAll('input[type="radio"]');
+    if (radios.length > 0) {
+      radios.forEach(radio => {
+        radio.checked = false;
+      });
     }
+    
+    // Update the UI
+    updateUI();
   }
   
-  function previousQuestion() {
-    if (currentQuestion > 0) {
-      currentQuestion--;
-      updateUI();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Reset state on page load (including Turbo navigation)
+  document.addEventListener('turbo:load', function() {
+    if (document.getElementById('exercise-form')) {
+      initializeExercise();
+    }
+  });
+  
+  // Also initialize on DOMContentLoaded for non-Turbo scenarios
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      if (document.getElementById('exercise-form')) {
+        initializeExercise();
+      }
+    });
+  } else {
+    if (document.getElementById('exercise-form')) {
+      initializeExercise();
     }
   }
 </script>
